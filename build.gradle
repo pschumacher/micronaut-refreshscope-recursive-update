@@ -1,0 +1,36 @@
+plugins {
+    id "io.micronaut.application" version "4.6.2"
+}
+
+version = "0.1"
+group = "com.example"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    annotationProcessor "io.micronaut:micronaut-inject-java"
+
+    implementation "io.micronaut:micronaut-inject"
+
+    runtimeOnly "ch.qos.logback:logback-classic"
+    runtimeOnly "org.yaml:snakeyaml"
+
+    testImplementation "io.micronaut.test:micronaut-test-junit5"
+    testImplementation "org.junit.jupiter:junit-jupiter"
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion("17")
+    targetCompatibility = JavaVersion.toVersion("17")
+}
+
+micronaut {
+    runtime "netty"
+    testRuntime "junit5"
+}
+
+tasks.withType(Test) {
+    useJUnitPlatform()
+}
